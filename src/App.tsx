@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Lock, Sparkles, Layers, Sliders, Trash2, Eye, Cpu, Image as ImageIcon, PenTool, Database, FolderOpen } from 'lucide-react';
+import { ShieldCheck, Lock, Sparkles, Layers, Sliders, Trash2, Eye, Cpu, Image as ImageIcon, PenTool, Database, FolderOpen, Upload, Download, Share2, Shield, Users, Wand2, Zap, Star, Move, Maximize } from 'lucide-react';
 import { ProcessedImage, SanitizationSettings } from './types';
 import BatchProcessor from './components/BatchProcessor';
 import WatermarkEraser from './components/WatermarkEraser';
@@ -10,13 +10,16 @@ import { AnimeDatasetCropper } from './components/AnimeDatasetCropper';
 import { WatermarkStudio } from './components/WatermarkStudio';
 import { PixivNoiseGenerator } from './components/PixivNoiseGenerator';
 import CacheDirectoryModal from './components/CacheDirectoryModal';
+import MultiPlatformPublisher from './components/MultiPlatformPublisher';
+import AIProtectionModule from './components/AIProtectionModule';
+import PatreonCollectionManager from './components/PatreonCollectionManager';
 import { loadSavedSettings, loadSavedTab, saveActiveTab, loadCachedImagesFromDirectory, saveSettings, DEFAULT_SETTINGS } from './utils/storage';
 
 export default function App() {
   // Navigation states
   const [activeVisualRetouch, setActiveVisualRetouch] = useState<{ file: File; index: number } | null>(null);
   const [retouchedItem, setRetouchedItem] = useState<{ index: number; file: File } | null>(null);
-  const [activeTab, setActiveTabState] = useState<'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise'>(
+  const [activeTab, setActiveTabState] = useState<'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise' | 'publisher' | 'protection' | 'patreon'>(
     () => {
       const saved = loadSavedTab();
       if (saved === 'compositor' || saved === 'manga' || saved === 'editor') return 'editor';
@@ -46,7 +49,7 @@ export default function App() {
     restoreCachedDirectory();
   }, []);
 
-  const setActiveTab = (tab: 'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise') => {
+  const setActiveTab = (tab: 'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise' | 'publisher' | 'protection' | 'patreon') => {
     setActiveTabState(tab);
     saveActiveTab(tab);
   };
@@ -95,54 +98,72 @@ export default function App() {
       <div className="orb orb-3"></div>
       <div className="orb orb-4"></div>
 
-      {/* Floating Action Buttons (FAB) */}
+      {/* Floating Action Buttons (FAB) - ENHANCED HYPERLAND */}
       <div className="fab-container">
         <button 
-          className="fab-button tooltip-glass fade-in"
+          className="fab-button-enhanced tooltip-glass fade-in ripple"
           data-tooltip="Subir Imágenes"
           onClick={() => document.getElementById('batch-file-input')?.click()}
           aria-label="Subir imágenes"
         >
-          <Upload size={24} />
+          <Upload size={28} className="icon-bounce" />
         </button>
         <button 
-          className="fab-button tooltip-glass fade-in"
+          className="fab-button-enhanced tooltip-glass fade-in ripple"
           data-tooltip="Procesar Todo"
           onClick={() => document.querySelector('#process-all-btn')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))}
           aria-label="Procesar todas las imágenes"
           style={{ animationDelay: '0.5s' }}
         >
-          <Sparkles size={24} />
+          <Zap size={28} className="icon-bounce" />
         </button>
         <button 
-          className="fab-button tooltip-glass fade-in"
+          className="fab-button-enhanced tooltip-glass fade-in ripple"
           data-tooltip="Descargar Todo"
           onClick={() => document.querySelector('#download-zip-btn')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))}
           aria-label="Descargar todas las imágenes"
           style={{ animationDelay: '1s' }}
         >
-          <Download size={24} />
+          <Download size={28} className="icon-bounce" />
+        </button>
+        <button 
+          className="fab-button-enhanced tooltip-glass fade-in ripple"
+          data-tooltip="Modo Mágico"
+          aria-label="Modo mágico"
+          style={{ animationDelay: '1.5s' }}
+        >
+          <Wand2 size={28} className="icon-bounce" />
         </button>
       </div>
 
+      {/* Scroll Progress Indicator */}
+      <div className="scroll-progress" id="scroll-progress"></div>
+
+      {/* Particle Effects Background */}
+      <div className="particle" style={{ left: '10%', animationDelay: '0s' }}></div>
+      <div className="particle" style={{ left: '30%', animationDelay: '-3s' }}></div>
+      <div className="particle" style={{ left: '50%', animationDelay: '-6s' }}></div>
+      <div className="particle" style={{ left: '70%', animationDelay: '-9s' }}></div>
+      <div className="particle" style={{ left: '90%', animationDelay: '-12s' }}></div>
+
       <div className="max-w-7xl mx-auto px-4 py-8 relative z-10">
         
-        {/* Navigation / Header - GLASS PANEL */}
-        <header className="glass-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 select-none fade-in">
+        {/* Navigation / Header - ENHANCED GLASS PANEL */}
+        <header className="glass-panel-enhanced flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 select-none blur-reveal">
           <div className="flex items-center gap-3">
-            <div className="bg-gradient-to-tr from-violet-650 via-indigo-600 to-indigo-400 p-2.5 rounded-xl shadow-lg border border-violet-500/20 animate-pulse">
-              <ShieldCheck className="w-6 h-6 text-white" />
+            <div className="bg-gradient-to-tr from-violet-650 via-indigo-600 to-indigo-400 p-3 rounded-2xl shadow-lg border border-violet-500/20 animate-pulse holo-card">
+              <ShieldCheck className="w-7 h-7 text-white icon-bounce" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-slate-100 tracking-tight">
+                <h1 className="text-2xl font-bold gradient-text neon-text tracking-tight">
                   Saneador Pro AI - Hyperland Edition
                 </h1>
-                <span className="badge-glass badge-glass-success">
+                <span className="badge-glass-pulse">
                   Anti-IA Forense
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-sm text-slate-300 mt-1 animated-underline">
                 Elimina rastros de IA, inyecta metadatos reales y protege tu autoría digital.
               </p>
             </div>
@@ -151,15 +172,15 @@ export default function App() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsCacheModalOpen(true)}
-              className="btn-glass flex items-center gap-2 group"
+              className="btn-glass flex items-center gap-2 group ripple holo-card"
             >
-              <Database size={15} className="text-violet-400 group-hover:rotate-12 transition-transform" />
-              <span>Directorio Caché</span>
+              <Database size={16} className="text-violet-400 group-hover:rotate-12 transition-transform icon-bounce" />
+              <span className="font-semibold">Directorio Caché</span>
             </button>
 
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-900/50 backdrop-blur-sm px-3 py-2 rounded-xl border border-slate-800">
-              <Lock size={12} className="text-emerald-400" />
-              <span>100% Local</span>
+            <div className="flex items-center gap-1.5 text-xs text-slate-300 bg-slate-900/50 backdrop-blur-sm px-3 py-2 rounded-xl border border-slate-800 holo-card">
+              <Lock size={12} className="text-emerald-400 icon-bounce" />
+              <span className="font-semibold">100% Local</span>
             </div>
           </div>
         </header>
@@ -178,46 +199,46 @@ export default function App() {
           /* View 2: Main Workspace with Tabs */
           <div className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
             
-            {/* View Switching Header Navigation Menu */}
-            <div className="flex items-center justify-between border-b border-slate-900 pb-2">
-              <div className="flex flex-wrap items-center gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+            {/* View Switching Header Navigation Menu - FLOATING NAV HYPERLAND */}
+            <div className="floating-nav mb-6 blur-reveal stagger-1">
+              <div className="flex flex-wrap items-center gap-2 justify-center">
                 <button
                   id="tab-processor-btn"
                   onClick={() => setActiveTab('processor')}
-                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
                     activeTab === 'processor' 
-                      ? 'bg-violet-600 text-white shadow' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Sliders size={14} />
-                  Saneador en Lote
+                  <Sliders size={16} className="icon-bounce" />
+                  <span className="animated-underline">Saneador</span>
                 </button>
                 <button
                   id="tab-noise-btn"
                   onClick={() => setActiveTab('noise')}
-                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 relative ${
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
                     activeTab === 'noise' 
-                      ? 'bg-violet-600 text-white shadow' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Layers size={14} />
-                  Protector Anti-Scraping
+                  <Layers size={16} className="icon-bounce" />
+                  <span className="animated-underline">Anti-Scraping</span>
                 </button>
                 <button
                   id="tab-gallery-btn"
                   onClick={() => setActiveTab('gallery')}
-                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 relative ${
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card relative ${
                     activeTab === 'gallery' 
-                      ? 'bg-violet-600 text-white shadow' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <ImageIcon size={14} />
-                  Galería Saneada
+                  <ImageIcon size={16} className="icon-bounce" />
+                  <span className="animated-underline">Galería</span>
                   {processedCount > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 bg-emerald-500 text-slate-950 font-bold text-[9px] h-4 w-4 rounded-full flex items-center justify-center border-2 border-slate-950">
+                    <span className="badge-glass-pulse absolute -top-2 -right-2 text-[8px] h-5 w-5 flex items-center justify-center">
                       {processedCount}
                     </span>
                   )}
@@ -225,50 +246,86 @@ export default function App() {
                 <button
                   id="tab-editor-btn"
                   onClick={() => setActiveTab('editor')}
-                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
                     activeTab === 'editor' 
-                      ? 'bg-violet-600 text-white shadow' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Sparkles size={14} />
-                  Editor (Manga & Censura)
+                  <Sparkles size={16} className="icon-bounce" />
+                  <span className="animated-underline">Editor</span>
                 </button>
                 <button
                   id="tab-inspector-btn"
                   onClick={() => setActiveTab('inspector')}
-                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
                     activeTab === 'inspector' 
-                      ? 'bg-violet-600 text-white shadow' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Eye size={14} />
-                  Inspector & Bloc de Notas
+                  <Eye size={16} className="icon-bounce" />
+                  <span className="animated-underline">Inspector</span>
                 </button>
                 <button
                   id="tab-dataset-btn"
                   onClick={() => setActiveTab('dataset')}
-                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
                     activeTab === 'dataset' 
-                      ? 'bg-violet-600 text-white shadow' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <Layers size={14} />
-                  Dataset LoRA
+                  <Layers size={16} className="icon-bounce" />
+                  <span className="animated-underline">Dataset</span>
                 </button>
                 <button
                   id="tab-watermark-btn"
                   onClick={() => setActiveTab('watermark')}
-                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
                     activeTab === 'watermark' 
-                      ? 'bg-violet-600 text-white shadow' 
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <PenTool size={14} />
-                  Firmas & Tatuajes
+                  <PenTool size={16} className="icon-bounce" />
+                  <span className="animated-underline">Firmas</span>
+                </button>
+                <button
+                  id="tab-publisher-btn"
+                  onClick={() => setActiveTab('publisher')}
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
+                    activeTab === 'publisher' 
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Share2 size={16} className="icon-bounce" />
+                  <span className="animated-underline">Publicar</span>
+                </button>
+                <button
+                  id="tab-protection-btn"
+                  onClick={() => setActiveTab('protection')}
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
+                    activeTab === 'protection' 
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Shield size={16} className="icon-bounce" />
+                  <span className="animated-underline">Protección</span>
+                </button>
+                <button
+                  id="tab-patreon-btn"
+                  onClick={() => setActiveTab('patreon')}
+                  className={`py-3 px-5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ripple holo-card ${
+                    activeTab === 'patreon' 
+                      ? 'active' 
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <Users size={16} className="icon-bounce" />
+                  <span className="animated-underline">Patreon</span>
                 </button>
               </div>
             </div>
@@ -346,6 +403,21 @@ export default function App() {
             <div className={activeTab === 'watermark' ? 'block animate-in fade-in duration-200' : 'hidden'}>
               {/* Watermark and Tattoo tool */}
               <WatermarkStudio />
+            </div>
+
+            <div className={activeTab === 'publisher' ? 'block animate-in fade-in duration-200' : 'hidden'}>
+              {/* Multi-Platform Publisher */}
+              <MultiPlatformPublisher files={files} />
+            </div>
+
+            <div className={activeTab === 'protection' ? 'block animate-in fade-in duration-200' : 'hidden'}>
+              {/* AI Protection Module */}
+              <AIProtectionModule files={files} />
+            </div>
+
+            <div className={activeTab === 'patreon' ? 'block animate-in fade-in duration-200' : 'hidden'}>
+              {/* Patreon Collection Manager */}
+              <PatreonCollectionManager files={files} />
             </div>
           </div>
         )}
