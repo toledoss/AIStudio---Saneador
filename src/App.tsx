@@ -81,32 +81,69 @@ export default function App() {
 
   const processedCount = files.filter(f => f.status === 'processed').length;
 
-  return (
-    <div className="bg-slate-950 min-h-screen text-slate-100 font-sans selection:bg-violet-500/30 selection:text-violet-200">
-      
-      {/* Visual background ambient orb lights */}
-      <div className="absolute top-0 left-1/4 h-[400px] w-[500px] bg-indigo-900/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute top-20 right-1/4 h-[350px] w-[450px] bg-violet-900/10 rounded-full blur-3xl pointer-events-none"></div>
+  // Scroll to top on tab change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [activeTab, activeVisualRetouch]);
 
-      <div className="max-w-7xl mx-auto px-4 py-8 relative">
+  return (
+    <div className="bg-slate-950 min-h-screen text-slate-100 font-sans selection:bg-violet-500/30 selection:text-violet-200 relative overflow-x-hidden">
+      
+      {/* Animated Orbs Background - HYPERLAND STYLE */}
+      <div className="orb orb-1"></div>
+      <div className="orb orb-2"></div>
+      <div className="orb orb-3"></div>
+      <div className="orb orb-4"></div>
+
+      {/* Floating Action Buttons (FAB) */}
+      <div className="fab-container">
+        <button 
+          className="fab-button tooltip-glass fade-in"
+          data-tooltip="Subir Imágenes"
+          onClick={() => document.getElementById('batch-file-input')?.click()}
+          aria-label="Subir imágenes"
+        >
+          <Upload size={24} />
+        </button>
+        <button 
+          className="fab-button tooltip-glass fade-in"
+          data-tooltip="Procesar Todo"
+          onClick={() => document.querySelector('#process-all-btn')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))}
+          aria-label="Procesar todas las imágenes"
+          style={{ animationDelay: '0.5s' }}
+        >
+          <Sparkles size={24} />
+        </button>
+        <button 
+          className="fab-button tooltip-glass fade-in"
+          data-tooltip="Descargar Todo"
+          onClick={() => document.querySelector('#download-zip-btn')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))}
+          aria-label="Descargar todas las imágenes"
+          style={{ animationDelay: '1s' }}
+        >
+          <Download size={24} />
+        </button>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-8 relative z-10">
         
-        {/* Navigation / Header */}
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-900 select-none">
+        {/* Navigation / Header - GLASS PANEL */}
+        <header className="glass-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 select-none fade-in">
           <div className="flex items-center gap-3">
-            <div className="bg-gradient-to-tr from-violet-650 via-indigo-600 to-indigo-400 p-2.5 rounded-xl shadow-lg border border-violet-500/20">
-              <ShieldCheck className="w-6 h-6 text-white animate-pulse" />
+            <div className="bg-gradient-to-tr from-violet-650 via-indigo-600 to-indigo-400 p-2.5 rounded-xl shadow-lg border border-violet-500/20 animate-pulse">
+              <ShieldCheck className="w-6 h-6 text-white" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-bold text-slate-100 tracking-tight">
-                  Saneador e Inyector de Imágenes
+                  Saneador Pro AI - Hyperland Edition
                 </h1>
-                <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] uppercase font-semibold tracking-wider px-2 py-0.5 rounded-full">
+                <span className="badge-glass badge-glass-success">
                   Anti-IA Forense
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                Desactiva metadatos de IA, desintegra marcas de agua invisibles y añade tu propio mensaje digital de autoría.
+                Elimina rastros de IA, inyecta metadatos reales y protege tu autoría digital.
               </p>
             </div>
           </div>
@@ -114,15 +151,15 @@ export default function App() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsCacheModalOpen(true)}
-              className="flex items-center gap-2 text-xs font-bold text-violet-300 bg-violet-950/40 hover:bg-violet-900/60 px-3.5 py-2 rounded-xl border border-violet-500/30 transition-all shadow-sm group"
+              className="btn-glass flex items-center gap-2 group"
             >
               <Database size={15} className="text-violet-400 group-hover:rotate-12 transition-transform" />
-              <span>Directorio en Caché</span>
+              <span>Directorio Caché</span>
             </button>
 
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-900 px-3 py-2 rounded-xl border border-slate-800">
+            <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-900/50 backdrop-blur-sm px-3 py-2 rounded-xl border border-slate-800">
               <Lock size={12} className="text-emerald-400" />
-              <span>Procesamiento 100% Local</span>
+              <span>100% Local</span>
             </div>
           </div>
         </header>
