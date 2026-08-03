@@ -1,0 +1,8 @@
+{
+  "name": "Remix GoddinesAI-Maker",
+  "description": "Limpia de forma automática marcas de agua digitales, metadatos y rastros de IA de múltiples imágenes en lote, con opción de añadir un mensaje personalizado en sus metadatos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
