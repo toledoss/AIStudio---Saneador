@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Lock, Sparkles, Layers, Sliders, Trash2, Eye, Cpu, Image as ImageIcon, PenTool, Database, FolderOpen } from 'lucide-react';
+import { ShieldCheck, Lock, Sparkles, Layers, Sliders, Trash2, Eye, Cpu, Image as ImageIcon, PenTool, Database, FolderOpen, Upload, Download, Share2, Shield, Users } from 'lucide-react';
 import { ProcessedImage, SanitizationSettings } from './types';
 import BatchProcessor from './components/BatchProcessor';
 import WatermarkEraser from './components/WatermarkEraser';
@@ -10,13 +10,16 @@ import { AnimeDatasetCropper } from './components/AnimeDatasetCropper';
 import { WatermarkStudio } from './components/WatermarkStudio';
 import { PixivNoiseGenerator } from './components/PixivNoiseGenerator';
 import CacheDirectoryModal from './components/CacheDirectoryModal';
+import MultiPlatformPublisher from './components/MultiPlatformPublisher';
+import AIProtectionModule from './components/AIProtectionModule';
+import PatreonCollectionManager from './components/PatreonCollectionManager';
 import { loadSavedSettings, loadSavedTab, saveActiveTab, loadCachedImagesFromDirectory, saveSettings, DEFAULT_SETTINGS } from './utils/storage';
 
 export default function App() {
   // Navigation states
   const [activeVisualRetouch, setActiveVisualRetouch] = useState<{ file: File; index: number } | null>(null);
   const [retouchedItem, setRetouchedItem] = useState<{ index: number; file: File } | null>(null);
-  const [activeTab, setActiveTabState] = useState<'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise'>(
+  const [activeTab, setActiveTabState] = useState<'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise' | 'publisher' | 'protection' | 'patreon'>(
     () => {
       const saved = loadSavedTab();
       if (saved === 'compositor' || saved === 'manga' || saved === 'editor') return 'editor';
@@ -46,7 +49,7 @@ export default function App() {
     restoreCachedDirectory();
   }, []);
 
-  const setActiveTab = (tab: 'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise') => {
+  const setActiveTab = (tab: 'processor' | 'gallery' | 'inspector' | 'editor' | 'dataset' | 'watermark' | 'noise' | 'publisher' | 'protection' | 'patreon') => {
     setActiveTabState(tab);
     saveActiveTab(tab);
   };
@@ -270,6 +273,42 @@ export default function App() {
                   <PenTool size={14} />
                   Firmas & Tatuajes
                 </button>
+                <button
+                  id="tab-publisher-btn"
+                  onClick={() => setActiveTab('publisher')}
+                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                    activeTab === 'publisher' 
+                      ? 'bg-violet-600 text-white shadow' 
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <Share2 size={14} />
+                  Publicador Multi
+                </button>
+                <button
+                  id="tab-protection-btn"
+                  onClick={() => setActiveTab('protection')}
+                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                    activeTab === 'protection' 
+                      ? 'bg-violet-600 text-white shadow' 
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <Shield size={14} />
+                  Protección Anti-IA
+                </button>
+                <button
+                  id="tab-patreon-btn"
+                  onClick={() => setActiveTab('patreon')}
+                  className={`py-2 px-4 rounded-lg font-semibold text-xs transition-all flex items-center gap-2 ${
+                    activeTab === 'patreon' 
+                      ? 'bg-violet-600 text-white shadow' 
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <Users size={14} />
+                  Gestor Patreon
+                </button>
               </div>
             </div>
 
@@ -346,6 +385,21 @@ export default function App() {
             <div className={activeTab === 'watermark' ? 'block animate-in fade-in duration-200' : 'hidden'}>
               {/* Watermark and Tattoo tool */}
               <WatermarkStudio />
+            </div>
+
+            <div className={activeTab === 'publisher' ? 'block animate-in fade-in duration-200' : 'hidden'}>
+              {/* Multi-Platform Publisher */}
+              <MultiPlatformPublisher files={files} />
+            </div>
+
+            <div className={activeTab === 'protection' ? 'block animate-in fade-in duration-200' : 'hidden'}>
+              {/* AI Protection Module */}
+              <AIProtectionModule files={files} />
+            </div>
+
+            <div className={activeTab === 'patreon' ? 'block animate-in fade-in duration-200' : 'hidden'}>
+              {/* Patreon Collection Manager */}
+              <PatreonCollectionManager files={files} />
             </div>
           </div>
         )}
