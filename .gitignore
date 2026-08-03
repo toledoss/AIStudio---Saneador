@@ -1,0 +1,46 @@
+```
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+*.js
+*.css
+*.html
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Editors
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Package lock
+package-lock.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Vite
+vite.config.ts
+
+```
